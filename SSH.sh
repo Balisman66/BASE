@@ -25,7 +25,7 @@ sleep 3
 echo "🔑 Conectando a la red de Tailscale..."
 # Al venir por pipe (curl | bash) stdin es el script: usar /dev/tty si hay,
 # para que la autenticacion interactiva no consuma el resto del script.
-if [ -r /dev/tty ]; then
+if true 2>/dev/null < /dev/tty; then
     sudo tailscale up --ssh < /dev/tty
 else
     sudo tailscale up --ssh </dev/null
